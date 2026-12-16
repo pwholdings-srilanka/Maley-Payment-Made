@@ -1,0 +1,291 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:root {
+  color: #111;
+  background: #fff;
+  font-family: var(--voucher-font-family, Arial, Helvetica, sans-serif);
+  font-size: var(--voucher-font-size, 10pt);
+  line-height: 1.35;
+}
+html, body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  background: #fff;
+  color: #111;
+}
+[hidden] { display: none !important; }
+.message {
+  margin: 0 auto;
+  padding: 35px;
+  text-align: center;
+}
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: var(--voucher-content-width, 190mm);
+  margin: 10px auto 0;
+  padding: 10px 14px;
+  border: 1px solid #d4d8df;
+  border-radius: 8px;
+  background: #f6f8fa;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 13px;
+}
+.toolbar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.toolbar button {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: #111827;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.toolbar button:hover {
+  background: #1f2937;
+}
+.toolbar button.secondary {
+  background: #fff;
+  color: #111827;
+  border: 1px solid #cbd5e1;
+}
+.toolbar button.secondary:hover {
+  background: #eef2f6;
+}
+.header-editor {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 12px;
+  padding-top: 8px;
+  border-top: 1px solid #e2e8f0;
+}
+.header-editor label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #475569;
+}
+.header-editor input {
+  padding: 5px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  color: #111;
+  background: #fff;
+}
+#voucher {
+  width: var(--voucher-content-width, 190mm);
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 8mm 0 6mm;
+  color: #111;
+  background: #fff;
+  font-family: var(--voucher-font-family, Arial, Helvetica, sans-serif);
+  font-size: var(--voucher-font-size, 10pt);
+  line-height: 1.3;
+}
+h1 {
+  margin: 0 0 5mm;
+  text-align: center;
+  font-size: var(--voucher-title-size, 16pt);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+h2 {
+  margin: 0 0 4mm;
+  text-align: center;
+  font-size: var(--voucher-subtitle-size, 13pt);
+  line-height: 1.2;
+  font-weight: 600;
+}
+.meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 57mm;
+  gap: 5mm;
+  align-items: end;
+  margin-bottom: 4mm;
+}
+.leftmeta > div {
+  display: grid;
+  grid-template-columns: 15mm 4mm minmax(0, 1fr);
+  align-items: end;
+  min-height: 7mm;
+}
+.leftmeta > div > span:last-child {
+  min-height: 5mm;
+  border-bottom: var(--voucher-border-width, 0.25mm) solid #555;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.rightmeta {
+  width: 100%;
+  border: 0;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+.rightmeta td {
+  border: var(--voucher-border-width, 0.25mm) solid #555;
+  padding: 1.1mm 1.3mm;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.rightmeta td + td { border-left: 0; }
+.rightmeta tr + tr td { border-top: 0; }
+.rightmeta td:first-child { width: 48%; }
+.table-frame {
+  width: 100%;
+  border: var(--voucher-border-width, 0.25mm) solid #444;
+}
+.payment-table {
+  width: 100%;
+  border: 0;
+  border-spacing: 0;
+  border-collapse: separate;
+  table-layout: fixed;
+}
+.payment-table th,
+.payment-table td {
+  padding: 1.4mm 1.5mm;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.payment-table th {
+  border-bottom: var(--voucher-border-width, 0.25mm) solid #444;
+  font-weight: 600;
+  text-align: center;
+}
+.payment-table th + th,
+.payment-table td + td {
+  border-left: var(--voucher-border-width, 0.25mm) solid #555;
+}
+.payment-table td.money { text-align: right; }
+.payment-table tbody tr { break-inside: avoid; page-break-inside: avoid; }
+.payment-table tbody tr.tax-row td { border-top: var(--voucher-border-width, 0.25mm) solid #777; }
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 32mm;
+  gap: 2mm;
+  align-items: start;
+  margin-top: 3mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.words {
+  display: grid;
+  grid-template-columns: 21mm minmax(0, 1fr);
+  min-height: 11mm;
+  border: var(--voucher-border-width, 0.25mm) solid #555;
+}
+.words span { padding: 1.5mm; overflow-wrap: anywhere; }
+.words span:first-child { border-right: var(--voucher-border-width, 0.25mm) solid #555; }
+.summary strong {
+  padding-top: 2mm;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.summary > span {
+  min-height: 7mm;
+  padding: 1.4mm;
+  border: var(--voucher-border-width, 0.25mm) solid #555;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.signatures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12mm;
+  margin-top: 13mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.signatures > div { min-width: 0; text-align: center; }
+.signatures span {
+  display: block;
+  width: 100%;
+  height: 7mm;
+  margin: 0 0 1.5mm;
+  padding: 0 1mm;
+  border: 0;
+  border-bottom: var(--voucher-border-width, 0.25mm) dotted #444;
+  border-radius: 0;
+  background: transparent;
+  color: #111;
+  font: inherit;
+  text-align: center;
+}
+.signatures b { font-weight: 600; }
+.receipt {
+  margin-top: 10mm;
+  padding-top: 5mm;
+  border-top: 0.5mm dashed #555;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.receipt > div {
+  display: grid;
+  grid-template-columns: 34mm 4mm minmax(30mm, 55mm);
+  align-items: end;
+  margin: 2.5mm 0 5mm;
+}
+.receipt i { height: 4mm; border-bottom: var(--voucher-border-width, 0.25mm) dotted #444; }
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+@media print {
+  html, body {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    background: #fff !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  #voucher {
+    width: var(--voucher-content-width, 190mm);
+    max-width: var(--voucher-content-width, 190mm);
+    margin: 0;
+    padding: 0;
+  }
+  .message, .toolbar { display: none !important; }
+  .table-frame { break-inside: auto; }
+  .payment-table thead { display: table-header-group; }
+  .payment-table tfoot { display: table-footer-group; }
+}
+
+
+
+footer{break-inside:avoid}td,#vCompany{overflow-wrap:anywhere}
+.short .signatures>div:nth-child(-n+2){display:none}
+.short .signatures>div:last-child{grid-column:3}
+#warning{color:#953700;padding:8px;margin:0 auto}
+.toolbar-actions{align-items:center;flex-wrap:wrap}
+.payment-table td.money{font-variant-numeric:tabular-nums}
+@media screen and (max-width:640px){.meta{grid-template-columns:1fr}.toolbar-top{flex-wrap:wrap}}
+
+#demo {margin:3mm auto;text-align:center;font-size:9pt;letter-spacing:1.3px;font-weight:bold;color:#85510e}
+@media print {#demo {color:#222}}

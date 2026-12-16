@@ -1,0 +1,53 @@
+// Paste inside the Payments Made details button. Match the first argument name below.
+p = vendorpayment;
+r = Map();
+amount = ifnull(p.get("amount"),p.get("payment_amount"));
+if(amount == null)
+{
+ r.put("code",1);
+ r.put("message","Missing payment amount. Check the Payments Made argument and field names.");
+ return r;
+}
+m = Map();
+companyName = ifnull(organization.get("name"),"").toString().trim();
+if(companyName == "")
+{
+ companyName = ifnull(organization.get("organization_name"),"").toString().trim();
+}
+if(companyName == "")
+{
+ r.put("code",1);
+ r.put("message","Missing organization name. Check the organization argument.");
+ return r;
+}
+m.put("company",companyName);
+m.put("vendor",ifnull(p.get("vendor_name"),p.get("payee_name")));
+m.put("date",ifnull(p.get("date"),p.get("payment_date")));
+m.put("number",ifnull(p.get("payment_number"),p.get("payment_number_formatted")));
+m.put("bank",ifnull(p.get("paid_through_account_name"),p.get("account_name")));
+m.put("mode",p.get("payment_mode"));
+m.put("memo",ifnull(p.get("description"),p.get("notes")));
+m.put("ref",p.get("reference_number"));
+m.put("cheque",ifnull(p.get("cheque_number"),p.get("check_number")));
+m.put("currency",ifnull(p.get("currency_code"),ifnull(organization.get("currency_code"),organization.get("base_currency_code"))));
+m.put("amount",amount);
+m.put("charges",p.get("bank_charges"));
+rows = List();
+if(p.get("bills") != null)
+{
+ for each bill in p.get("bills")
+ {
+  line = Map();
+  line.put("bill",bill.get("bill_number"));
+  line.put("date",ifnull(bill.get("bill_date"),bill.get("date")));
+  line.put("total",ifnull(bill.get("bill_amount"),bill.get("total")));
+  line.put("amount",ifnull(bill.get("amount_applied"),bill.get("payment_amount")));
+  rows.add(line);
+ }
+}
+m.put("rows",rows);
+encoded = encodeUrl(zoho.encryption.base64Encode(m.toString()));
+openUrl("https://voucher.pwholdings.lk/payments-made.html#data=" + encoded,"new window");
+r.put("code",0);
+r.put("message","Opening Payment Voucher");
+return r;
