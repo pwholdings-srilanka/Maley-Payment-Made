@@ -1,5 +1,7 @@
 ---
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/pwholdin/voucher.pwholdings.lk/
-    - /bin/cp -f public/payments-made.css public/payments-made.js public/payments-made.html "$DEPLOYPATH"
+    - export DEPLOYPATH=/home/pwholdin/payments-made.pwholdings.lk/
+    - /bin/cp -f public/payments-made.css "$DEPLOYPATH"
+    - /bin/cp -f public/payments-made.js "$DEPLOYPATH"
+    - /bin/cp -f public/payments-made.html "$DEPLOYPATH/index.html"
