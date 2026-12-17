@@ -1,47 +1,238 @@
-<!doctype html><html lang="en">
+
+<!doctype html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Payment Voucher</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payment Voucher</title>
 <meta name="referrer" content="no-referrer">
-<link rel="stylesheet" href="./payments-made.css?v=2"></head>
+<link rel="stylesheet" href="./payments-made.css?v=3">
+</head>
+
 <body>
+
 <div id="printToolbar" class="toolbar" hidden>
   <div class="toolbar-top">
     <span id="toolbarTitle">Payment Voucher</span>
+
     <div class="toolbar-actions">
-      <label><input id="show" type="checkbox" checked> Prepared By &amp; Checked By</label><button id="editToggleBtn" type="button" class="secondary">Edit Header</button>
-      <button id="printBtn" type="button">Print / Save PDF</button>
+      <label>
+        <input id="show" type="checkbox" checked>
+        Prepared By &amp; Checked By
+      </label>
+
+      <button id="editToggleBtn" type="button" class="secondary">
+        Edit Header
+      </button>
+
+      <button id="printBtn" type="button">
+        Print / Save PDF
+      </button>
     </div>
   </div>
+
   <div id="headerEditor" class="header-editor" hidden>
-    <label>Payee<input id="editPayee" type="text" placeholder="Payee"></label>
-    <label>Bank<input id="editBank" type="text" placeholder="Bank / Paid Through"></label>
-    <label>Memo<input id="editMemo" type="text" placeholder="Memo"></label>
-    <label>Date<input id="editDate" type="text" placeholder="DD/MM/YYYY"></label>
-    <label>Payment No<input id="editVoucherNo" type="text" placeholder="Payment No"></label>
-    <label>Cheque No<input id="editCheque" type="text" placeholder="Cheque No"></label>
+    <label>Payee
+      <input id="editPayee" type="text" placeholder="Payee">
+    </label>
+
+    <label>Bank
+      <input id="editBank" type="text" placeholder="Bank / Paid Through">
+    </label>
+
+    <label>Memo
+      <input id="editMemo" type="text" placeholder="Memo">
+    </label>
+
+    <label>Date
+      <input id="editDate" type="text" placeholder="DD/MM/YYYY">
+    </label>
+
+    <label>Payment No
+      <input id="editVoucherNo" type="text" placeholder="Payment No">
+    </label>
+
+    <label>Cheque No
+      <input id="editCheque" type="text" placeholder="Cheque No">
+    </label>
   </div>
 </div>
-<div class="message" id="warning" hidden></div><div id="loading" class="message">Loading vendor payment...</div>
+
+<div class="message" id="warning" hidden></div>
+
+<div id="loading" class="message">
+  Loading vendor payment...
+</div>
+
 <article id="voucher" hidden>
 
-<h1 id="vCompany"></h1>
-<div id="demo" hidden>LOCAL PREVIEW &nbsp; • &nbsp; SAMPLE ONLY</div><h2>Payment Voucher</h2>
-<div class="meta"><div class="leftmeta"><div><b>Payee</b><span>:</span><span id="vPayee"></span></div><div><b>Bank</b><span>:</span><span id="vBank"></span></div><div><b>Mode</b><span>:</span><span id="vMode"></span></div><div><b>Memo</b><span>:</span><span id="vMemo"></span></div></div>
-<table class="rightmeta">
-<tr><td>Date</td><td id="vDate"></td></tr>
-<tr><td>Payment No</td><td id="vVoucherNo"></td></tr>
-<tr><td>Cheque No</td><td id="vCheque"></td></tr>
-<tr><td>Ref No</td><td id="vRef"></td></tr></table></div>
-<div class="table-frame">
-<table class="payment-table">
-<colgroup><col style="width:21%"><col style="width:31%"><col style="width:24%"><col style="width:24%"></colgroup>
-<thead>
-<tr><th>Bill Date</th><th>Bill No</th><th>Bill Amount</th><th>Payment</th></tr></thead>
-<tbody id="lines"></tbody></table></div>
+  <h1 id="vCompany"></h1>
 
-<footer><div class="summary"><div class="words"><span>Amount In<br>Words</span><span id="vWords"></span></div><strong id="totalLabel">Total</strong><span id="vTotal"></span></div>
-<div class="signatures"><div><span id="vPrepared" aria-label="Prepared By"></span><b>Prepared By</b></div><div><span></span><b>Checked By</b></div><div><span></span><b>Approved By</b></div></div>
-<div class="receipt"><div><b>Received By</b><span>:</span><i></i></div><div><b>Name</b><span>:</span><i></i></div><div><b>NIC</b><span>:</span><i></i></div></div>
-</footer></article>
-<script src="./payments-made.js?v=2"></script></body></html>
+  <div id="demo" hidden>
+    LOCAL PREVIEW &nbsp; • &nbsp; SAMPLE ONLY
+  </div>
+
+  <h2>Payment Voucher</h2>
+
+  <div class="meta">
+
+    <div class="leftmeta">
+
+      <div>
+        <b>Payee</b>
+        <span>:</span>
+        <span id="vPayee"></span>
+      </div>
+
+      <div>
+        <b>Bank</b>
+        <span>:</span>
+        <span id="vBank"></span>
+      </div>
+
+      <div>
+        <b>Mode</b>
+        <span>:</span>
+        <span id="vMode"></span>
+      </div>
+
+      <div>
+        <b>Memo</b>
+        <span>:</span>
+        <span id="vMemo"></span>
+      </div>
+
+    </div>
+
+    <table class="rightmeta">
+      <tr>
+        <td>Date</td>
+        <td id="vDate"></td>
+      </tr>
+
+      <tr>
+        <td>Payment No</td>
+        <td id="vVoucherNo"></td>
+      </tr>
+
+      <tr>
+        <td>Cheque No</td>
+        <td id="vCheque"></td>
+      </tr>
+
+      <tr>
+        <td>Ref No</td>
+        <td id="vRef"></td>
+      </tr>
+    </table>
+
+  </div>
+
+  <div class="table-frame">
+
+    <table class="payment-table">
+
+      <colgroup>
+        <col style="width:21%">
+        <col style="width:31%">
+        <col style="width:24%">
+        <col style="width:24%">
+      </colgroup>
+
+      <thead>
+        <tr>
+          <th>Bill Date</th>
+          <th>Bill No</th>
+          <th>Bill Amount</th>
+          <th>Payment</th>
+        </tr>
+      </thead>
+
+      <tbody id="lines"></tbody>
+
+    </table>
+
+  </div>
+
+  <footer>
+
+    <div class="summary">
+
+      <div class="words">
+        <span>Amount In<br>Words</span>
+        <span id="vWords"></span>
+      </div>
+
+      <strong id="totalLabel">Total</strong>
+
+      <span id="vTotal"></span>
+
+    </div>
+
+    <div class="signatures">
+
+      <div>
+        <span id="vPrepared" aria-label="Prepared By"></span>
+        <b>Prepared By</b>
+      </div>
+
+      <div>
+        <span></span>
+        <b>Checked By</b>
+      </div>
+
+      <div>
+        <span></span>
+        <b>Approved By</b>
+      </div>
+
+    </div>
+
+    <div class="receipt">
+
+      <!-- LEFT SIDE: RECEIPT DETAILS -->
+
+      <div class="receipt-fields">
+
+        <div>
+          <b>Received By</b>
+          <span>:</span>
+          <i></i>
+        </div>
+
+        <div>
+          <b>Name</b>
+          <span>:</span>
+          <i></i>
+        </div>
+
+        <div>
+          <b>NIC</b>
+          <span>:</span>
+          <i></i>
+        </div>
+
+      </div>
+
+      <!-- RIGHT SIDE: VENDOR BANK DETAILS -->
+
+      <div class="vendor-bank-box" id="vendorBankBox" hidden>
+
+        <b class="vendor-bank-title">
+          Vendor Bank Details
+        </b>
+
+        <div id="vendorBankList"></div>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+</article>
+
+<script src="./payments-made.js?v=3"></script>
+
+</body>
+</html>

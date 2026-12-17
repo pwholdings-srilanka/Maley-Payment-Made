@@ -289,3 +289,118 @@ footer{break-inside:avoid}td,#vCompany{overflow-wrap:anywhere}
 
 #demo {margin:3mm auto;text-align:center;font-size:9pt;letter-spacing:1.3px;font-weight:bold;color:#85510e}
 @media print {#demo {color:#222}}
+
+/* RECEIPT + VENDOR BANK DETAILS */
+
+
+/* ========================================
+   RECEIPT + VENDOR BANK DETAILS
+   ======================================== */
+
+.receipt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72mm;
+  gap: 8mm;
+  align-items: start;
+  margin-top: 10mm;
+  padding-top: 5mm;
+  border-top: 0.5mm dashed #555;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.receipt > .receipt-fields {
+  display: block;
+  min-width: 0;
+}
+
+.receipt-fields > div {
+  display: grid;
+  grid-template-columns: 34mm 4mm minmax(0, 1fr);
+  align-items: end;
+  margin: 2.5mm 0 5mm;
+}
+
+.receipt-fields i {
+  height: 4mm;
+  border-bottom: var(--voucher-border-width, 0.25mm) dotted #444;
+}
+
+/* BANK DETAILS BOX */
+
+.receipt > .vendor-bank-box {
+  display: block;
+  width: 75mm;
+  min-width: 75mm;
+  min-height: 30mm;
+  padding: 3mm;
+  border: 0.3mm solid #555;
+  background: #fff;
+  font-size: 9pt;
+  overflow-wrap: anywhere;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.vendor-bank-box[hidden] {
+  display: none !important;
+}
+
+.vendor-bank-title {
+  display: block;
+  text-align: center;
+  margin-bottom: 3mm;
+  padding-bottom: 2mm;
+  border-bottom: 0.25mm solid #777;
+}
+
+.vendor-bank-item {
+  margin-bottom: 3mm;
+  padding-bottom: 2mm;
+  border-bottom: 0.2mm dotted #999;
+  break-inside: avoid;
+}
+
+.vendor-bank-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.vendor-bank-row {
+  display: grid;
+  grid-template-columns: 30mm minmax(0, 1fr);
+  gap: 1mm;
+  margin: 1mm 0;
+  overflow-wrap: anywhere;
+}
+
+.vendor-bank-row strong {
+  font-weight: 600;
+}
+
+/* MOBILE */
+
+@media screen and (max-width: 640px) {
+  .receipt {
+    grid-template-columns: 1fr;
+  }
+
+  .receipt > .vendor-bank-box {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* PRINT */
+
+@media print {
+  .receipt {
+    grid-template-columns: minmax(0, 1fr) 75mm;
+    gap: 8mm;
+  }
+
+  .receipt > .vendor-bank-box {
+    width: 75mm;
+    min-width: 75mm;
+  }
+}
